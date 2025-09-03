@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HappyBites • Homemade Treats Delivered</title>
+  <meta name="description" content="HappyBites connects you with trusted home bakers for donuts, boondhi laddu, short eats, brownies, and cakes. Bulk orders for events, office, and parties." />
+  <meta name="theme-color" content="#ff6b6b" />
+  <!-- Open Graph -->
+  <meta property="og:title" content="HappyBites • Homemade Treats Delivered"/>
+  <meta property="og:description" content="Donuts, Boondhi Laddu, Short Eats, Brownies, Cakes – from home makers to your door. Bulk & event orders welcome."/>
+  <meta property="og:type" content="website"/>
+  <meta property="og:image" content="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='1200' height='630'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ff6b6b'/%3E%3Cstop offset='1' stop-color='%23ffd166'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect fill='url(%23g)' width='100%25' height='100%25'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='Segoe UI, Roboto, Arial' font-size='72' fill='white' font-weight='700'%3EHappyBites%3C/text%3E%3C/svg%3E"/>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ff6b6b'/%3E%3Cstop offset='1' stop-color='%23ffd166'/%3E%3C/linearGradient%3E%3C/defs%3E%3Ccircle cx='32' cy='32' r='30' fill='url(%23g)'/%3E%3Ctext x='32' y='38' text-anchor='middle' font-family='Segoe UI, Roboto' font-size='26' font-weight='700' fill='white'%3EHB%3C/text%3E%3C/svg%3E"/>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <style>
+    :root{
+      --hb-primary:#ff6b6b;/* coral */
+      --hb-secondary:#ffd166;/* mango */
+      --hb-dark:#2b2d42;/* slate */
+      --hb-muted:#64748b;/* gray */
+      --hb-bg:#fffafb;/* milk */
+      --hb-card:#ffffff;
+      --hb-success:#2ecc71;
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;background:var(--hb-bg);color:var(--hb-dark);}
+    a{color:inherit;text-decoration:none}
+    .container{width:min(1100px,90vw);margin-inline:auto}
+    .btn{display:inline-flex;align-items:center;gap:.5rem;border:none;border-radius:14px;padding:.85rem 1.1rem;font-weight:700;background:var(--hb-primary);color:#fff;box-shadow:0 8px 20px rgba(255,107,107,.25);cursor:pointer;transition:transform .05s ease, box-shadow .2s ease}
+    .btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px rgba(255,107,107,.35)}
+    .btn.alt{background:var(--hb-dark)}
+    .chip{display:inline-block;padding:.35rem .65rem;border-radius:999px;background:#fff2f2;color:#d7263d;font-weight:700;font-size:.8rem;border:1px solid #ffd4d4}
+    header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.85);backdrop-filter:saturate(180%) blur(12px);border-bottom:1px solid #eee}
+    nav{display:flex;align-items:center;justify-content:space-between;padding:.75rem 0}
+    .logo{display:flex;align-items:center;gap:.6rem;font-weight:800}
+    .logo svg{width:34px;height:34px}
+    .navlinks{display:flex;gap:1.2rem;align-items:center}
+    .navlinks a{font-weight:600;color:#334155}
+    .hamburger{display:none}
+
+    .hero{padding:3.5rem 0;}
+    .hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:2rem;align-items:center}
+    .hero h1{font-size:clamp(2rem,3.4vw,3rem);line-height:1.1;margin:.3rem 0 .8rem}
+    .hero p{color:#475569;font-size:1.05rem}
+    .badge-row{display:flex;flex-wrap:wrap;gap:.6rem;margin:1rem 0}
+    .hero-card{background:linear-gradient(145deg,#fff,#fff7f7);border:1px solid #ffe3e3;padding:1.2rem;border-radius:18px}
+    .hero-ill{
+      aspect-ratio:1 / 1;border-radius:22px;background:conic-gradient(from 210deg at 70% 30%,#ffe8e8, #fff5db, #ffe8e8);
+      display:grid;place-items:center;position:relative;overflow:hidden;border:1px solid #ffeadb
+    }
+    .donut{width:220px;height:220px;border-radius:50%;background:radial-gradient(circle at 50% 50%, #f8d9d9 40%, transparent 41%),
+      radial-gradient(circle at 50% 50%, #ff8a8a 55%, #ff6b6b 56% 60%, #ff8a8a 61%);
+      position:relative;box-shadow:inset 0 12px 40px rgba(0,0,0,.08),0 16px 40px rgba(255,107,107,.25)}
+    .sprinkle{position:absolute;width:8px;height:22px;background:#fff;border-radius:4px}
+    .sprinkle:nth-child(1){transform:rotate(20deg);left:38%;top:14%}
+    .sprinkle:nth-child(2){transform:rotate(-35deg);left:58%;top:26%;height:18px}
+    .sprinkle:nth-child(3){transform:rotate(60deg);left:32%;top:54%}
+    .sprinkle:nth-child(4){transform:rotate(-10deg);left:66%;top:60%}
+
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin:2rem 0}
+    .card{background:var(--hb-card);border:1px solid #f1f5f9;border-radius:16px;padding:1rem;box-shadow:0 6px 20px rgba(2,6,23,.04)}
+    .card h3{margin:.2rem 0 .4rem}
+    .card p{color:#475569}
+    .card .icon{width:34px;height:34px}
+
+    .menu{padding:2.5rem 0}
+    .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1rem}
+    .item{background:#fff;border:1px solid #f1f5f9;border-radius:14px;padding:.8rem;display:flex;flex-direction:column;gap:.4rem}
+    .item .pic{aspect-ratio:4/3;border-radius:10px;background:linear-gradient(135deg,#ffe5e5,#fff0d1);display:grid;place-items:center;font-weight:800;color:#9a3412}
+    .item small{color:#64748b}
+
+    .how{padding:2.5rem 0}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem}
+    .step{background:#fff;border:1px solid #f1f5f9;border-radius:14px;padding:1rem}
+    .step h4{margin:.5rem 0}
+
+    .cta{background:linear-gradient(120deg,rgba(255,107,107,.08),rgba(255,209,102,.12));border:1px dashed #ffd4a3;padding:1.4rem;border-radius:16px}
+
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+
+    .faq{padding:2.5rem 0}
+    details{background:#fff;border:1px solid #f1f5f9;border-radius:12px;padding:.9rem}
+    details+details{margin-top:.6rem}
+    summary{cursor:pointer;font-weight:700}
+
+    footer{margin-top:2rem;border-top:1px solid #eee;padding:1.4rem 0;color:#64748b;font-size:.95rem}
+    .footgrid{display:grid;grid-template-columns:1.3fr .7fr .7fr;gap:1rem}
+
+    .tag{font-size:.8rem;padding:.25rem .5rem;border:1px solid #fee2e2;border-radius:999px;background:#fff5f5;color:#b91c1c}
+
+    /* Utilities */
+    .mt-1{margin-top:.25rem}.mt-2{margin-top:.5rem}.mt-3{margin-top:1rem}.mt-4{margin-top:1.5rem}
+    .mb-1{margin-bottom:.25rem}.mb-2{margin-bottom:.5rem}.mb-3{margin-bottom:1rem}.mb-4{margin-bottom:1.5rem}
+    .center{text-align:center}
+
+    /* Responsive */
+    @media (max-width: 980px){
+      .hero .wrap{grid-template-columns:1fr}
+      .cards{grid-template-columns:1fr 1fr}
+      .grid{grid-template-columns:1fr 1fr}
+      .steps{grid-template-columns:1fr}
+      .two{grid-template-columns:1fr}
+      .footgrid{grid-template-columns:1fr 1fr}
+    }
+    @media (max-width: 640px){
+      .cards{grid-template-columns:1fr}
+      .grid{grid-template-columns:1fr}
+      .footgrid{grid-template-columns:1fr}
+      .navlinks{display:none}
+      .hamburger{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border:1px solid #eee;border-radius:10px}
+      .mobile{position:fixed;inset:70px 0 0 0;background:#fff;padding:1.2rem;display:none}
+      .mobile a{display:block;padding:.7rem 0;border-bottom:1px solid #f6f6f6}
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <a class="logo" href="#home" aria-label="HappyBites home">
+          <svg viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="g2" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff6b6b"/><stop offset="1" stop-color="#ffd166"/></linearGradient></defs><circle cx="32" cy="32" r="28" fill="url(#g2)"/><text x="32" y="39" text-anchor="middle" font-size="22" font-family="Inter" font-weight="800" fill="#fff">HB</text></svg>
+          <span>HappyBites</span>
+        </a>
+        <div class="navlinks">
+          <a href="#menu">Menu</a>
+          <a href="#how">How it works</a>
+          <a href="#bulk">Bulk Orders</a>
+          <a href="#partners">Partner</a>
+          <a href="#contact">Contact</a>
+          <a class="btn" href="#order">Order now</a>
+        </div>
+        <button class="hamburger" aria-label="Open menu" onclick="toggleMobile()">☰</button>
+      </nav>
+      <div id="mobileMenu" class="mobile">
+        <a href="#menu" onclick="toggleMobile()">Menu</a>
+        <a href="#how" onclick="toggleMobile()">How it works</a>
+        <a href="#bulk" onclick="toggleMobile()">Bulk Orders</a>
+        <a href="#partners" onclick="toggleMobile()">Partner</a>
+        <a href="#contact" onclick="toggleMobile()">Contact</a>
+        <a class="btn mt-2" href="#order" onclick="toggleMobile()">Order now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="home" class="hero">
+    <div class="container wrap">
+      <div>
+        <span class="chip">Sri Lanka • Homemade • Fresh</span>
+        <h1>Sri Lanka’s sweetest way to order <span style="background:linear-gradient(90deg,#ff6b6b,#ffd166);-webkit-background-clip:text;background-clip:text;color:transparent">homemade treats</span>.</h1>
+        <p>We’re intermediators who connect you with trusted home bakers and snack makers. Order donuts, boondhi laddu, short eats, brownies, and cakes. We arrange pickup and delivery. Bulk orders for events, offices, and parties—handled end‑to‑end.</p>
+        <div class="badge-row">
+          <span class="tag">Cash on Delivery*</span>
+          <span class="tag">Pre‑order 24–48h</span>
+          <span class="tag">Halal‑friendly options</span>
+        </div>
+        <div class="mt-3">
+          <a class="btn" href="#order">Quick WhatsApp Order</a>
+          <a class="btn alt" href="#partners" style="margin-left:.6rem">Become a Partner</a>
+        </div>
+        <div class="hero-card mt-3">
+          <strong>Delivery Areas:</strong> Colombo • Kandy • Batticaloa • Galle • Jaffna <span style="color:#94a3b8">(more coming)</span><br/>
+          <small style="color:#64748b">*COD depends on area & order size. We’ll confirm after you submit.</small>
+        </div>
+      </div>
+      <div class="hero-ill">
+        <div class="donut">
+          <span class="sprinkle"></span>
+          <span class="sprinkle"></span>
+          <span class="sprinkle"></span>
+          <span class="sprinkle"></span>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <section id="menu" class="menu container">
+    <h2 class="center">Popular Items</h2>
+    <p class="center mt-1" style="color:#475569">Made by verified home makers. Fresh, hygienic, and delicious.</p>
+    <div class="grid mt-3">
+      <article class="item">
+        <div class="pic">Donuts 🍩</div>
+        <strong>Assorted Donuts Box (6)</strong>
+        <small>Glazed • Chocolate • Sprinkle</small>
+        <div style="display:flex;justify-content:space-between;align-items:center" class="mt-1">
+          <span>LKR 1,800</span>
+          <button class="btn" onclick="quickAdd('Assorted Donuts Box (6)')">Add</button>
+        </div>
+      </article>
+      <article class="item">
+        <div class="pic">Boondhi Laddu 🧡</div>
+        <strong>Boondhi Laddu (per kg)</strong>
+        <small>Festive special</small>
+        <div style="display:flex;justify-content:space-between;align-items:center" class="mt-1">
+          <span>LKR 2,400</span>
+          <button class="btn" onclick="quickAdd('Boondhi Laddu (1kg)')">Add</button>
+        </div>
+      </article>
+      <article class="item">
+        <div class="pic">Short Eats 🥟</div>
+        <strong>Short Eats Party Pack (50 pcs)</strong>
+        <small>Rolls • Cutlets • Patties</small>
+        <div style="display:flex;justify-content:space-between;align-items:center" class="mt-1">
+          <span>LKR 4,900</span>
+          <button class="btn" onclick="quickAdd('Short Eats Party Pack (50)')">Add</button>
+        </div>
+      </article>
+      <article class="item">
+        <div class="pic">Brownies 🍫</div>
+        <strong>Fudge Brownie Tray</strong>
+        <small>8–10 slices</small>
+        <div style="display:flex;justify-content:space-between;align-items:center" class="mt-1">
+          <span>LKR 2,200</span>
+          <button class="btn" onclick="quickAdd('Fudge Brownie Tray')">Add</button>
+        </div>
+      </article>
+      <article class="item">
+        <div class="pic">Cakes 🎂</div>
+        <strong>Chocolate Cake (1 kg)</strong>
+        <small>Custom message & toppings</small>
+        <div style="display:flex;justify-content:space-between;align-items:center" class="mt-1">
+          <span>LKR 3,600</span>
+          <button class="btn" onclick="quickAdd('Chocolate Cake (1kg)')">Add</button>
+        </div>
+      </article>
+      <article class="item">
+        <div class="pic">Cupcakes 🧁</div>
+        <strong>Vanilla Cupcakes (12)</strong>
+        <small>Buttercream swirl</small>
+        <div style="display:flex;justify-content:space-between;align-items:center" class="mt-1">
+          <span>LKR 2,400</span>
+          <button class="btn" onclick="quickAdd('Vanilla Cupcakes (12)')">Add</button>
+        </div>
+      </article>
+      <article class="item">
+        <div class="pic">Eggless 🌱</div>
+        <strong>Eggless Cake (1 kg)</strong>
+        <small>Vegan‑friendly option</small>
+        <div style="display:flex;justify-content:space-between;align-items:center" class="mt-1">
+          <span>LKR 3,900</span>
+          <button class="btn" onclick="quickAdd('Eggless Cake (1kg)')">Add</button>
+        </div>
+      </article>
+      <article class="item">
+        <div class="pic">Custom 🎨</div>
+        <strong>Theme Cake</strong>
+        <small>Send us your idea</small>
+        <div style="display:flex;justify-content:space-between;align-items:center" class="mt-1">
+          <span>Quote</span>
+          <a class="btn" href="#bulk">Get Quote</a>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <section id="how" class="how container">
+    <h2 class="center">How It Works</h2>
+    <div class="steps mt-3">
+      <div class="step">
+        <div class="icon">🛒</div>
+        <h4>1) Place your request</h4>
+        <p>Use the quick order form or WhatsApp. Tell us items, quantity, date, time, and location.</p>
+      </div>
+      <div class="step">
+        <div class="icon">👩‍🍳</div>
+        <h4>2) We coordinate</h4>
+        <p>We match your order with available home makers near you and confirm price & availability.</p>
+      </div>
+      <div class="step">
+        <div class="icon">🚚</div>
+        <h4>3) Delivered fresh</h4>
+        <p>We handle pickup and delivery with care. Cash on delivery (area‑based) or pre‑pay online.</p>
+      </div>
+    </div>
+
+    <div class="cta mt-4">
+      <strong>Events & Bulk:</strong> School functions, office meetings, weddings, religious events, and parties. Need 200+ short eats or 5+ cakes? We’ve got you. <a href="#bulk">Request a bulk quote →</a>
+    </div>
+  </section>
+
+  <section id="order" class="container">
+    <h2 class="center">Quick Order</h2>
+    <p class="center" style="color:#475569">Fill this and we’ll confirm on WhatsApp/SMS in minutes during business hours.</p>
+    <div class="two mt-3">
+      <form id="orderForm" class="card" onsubmit="submitOrder(event)">
+        <h3>Order details</h3>
+        <label class="mt-2">Your Name
+          <input required name="name" class="field" placeholder="e.g., Shifan Rasik"/>
+        </label>
+        <label class="mt-2">Phone (WhatsApp)
+          <input required name="phone" class="field" placeholder="e.g., +94 77 123 4567"/>
+        </label>
+        <label class="mt-2">Delivery Area
+          <input required name="area" class="field" placeholder="e.g., Batticaloa"/>
+        </label>
+        <label class="mt-2">Items & Qty
+          <textarea required name="items" class="field" placeholder="e.g., Donuts (2 boxes), Short Eats (50 pcs)"></textarea>
+        </label>
+        <div class="two" style="gap:.6rem">
+          <label class="mt-2">Date
+            <input required name="date" type="date" class="field"/>
+          </label>
+          <label class="mt-2">Time
+            <input required name="time" type="time" class="field"/>
+          </label>
+        </div>
+        <label class="mt-2">Notes
+          <textarea name="notes" class="field" placeholder="Allergies, eggless, spice level, etc."></textarea>
+        </label>
+        <div class="mt-3" style="display:flex;gap:.6rem;flex-wrap:wrap">
+          <button class="btn" type="submit">Send via WhatsApp</button>
+          <button class="btn alt" type="button" onclick="sendEmail('orderForm')">Send via Email</button>
+        </div>
+      </form>
+      <div class="card">
+        <h3>Delivery & Pricing</h3>
+        <p class="mt-1">Delivery fee depends on distance & order size. Use this quick estimate:</p>
+        <div class="mt-2">
+          <label>Distance (km)
+            <input id="km" class="field" type="number" min="0" step="0.1" placeholder="e.g., 6"/>
+          </label>
+          <label class="mt-2">Base Fee (LKR)
+            <input id="base" class="field" type="number" min="0" value="150"/>
+          </label>
+          <label class="mt-2">Per‑km (LKR)
+            <input id="pkm" class="field" type="number" min="0" value="50"/>
+          </label>
+          <button class="btn mt-2" onclick="calcFee()" type="button">Calculate</button>
+          <p id="feeOut" class="mt-2" style="font-weight:700"></p>
+        </div>
+        <hr class="mt-3"/>
+        <h4>Why HappyBites?</h4>
+        <ul>
+          <li>Verified home makers</li>
+          <li>Event‑ready bulk capacity</li>
+          <li>Flexible payment (area‑based COD)</li>
+          <li>Fast WhatsApp support</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="bulk" class="container mt-4">
+    <h2 class="center">Bulk Orders & Events</h2>
+    <p class="center" style="color:#475569">Tell us your event needs. We’ll plan recipes, quantities, and logistics.</p>
+    <form id="bulkForm" class="card mt-3" onsubmit="submitBulk(event)">
+      <div class="two" style="gap:1rem">
+        <label>Organization / Event Name
+          <input required name="org" class="field" placeholder="e.g., SPC Lanka – AGM"/>
+        </label>
+        <label>Contact Number
+          <input required name="phone" class="field" placeholder="e.g., +94 77 987 6543"/>
+        </label>
+      </div>
+      <div class="two" style="gap:1rem">
+        <label>City / Venue
+          <input required name="venue" class="field" placeholder="e.g., Colombo 07"/>
+        </label>
+        <label>Date
+          <input required name="date" type="date" class="field"/>
+        </label>
+      </div>
+      <label class="mt-2">Requirements
+        <textarea required name="req" class="field" placeholder="e.g., 300 short eats (mix), 3 kg boondhi laddu, 2 theme cakes"></textarea>
+      </label>
+      <div class="mt-3" style="display:flex;gap:.6rem;flex-wrap:wrap">
+        <button class="btn" type="submit">Request Quote (WhatsApp)</button>
+        <button class="btn alt" type="button" onclick="sendEmail('bulkForm')">Request via Email</button>
+      </div>
+    </form>
+  </section>
+
+  <section id="partners" class="container mt-4">
+    <h2 class="center">Become a Home‑Maker Partner</h2>
+    <p class="center" style="color:#475569">Earn from your kitchen. We’ll bring you orders and handle delivery when needed.</p>
+    <div class="two mt-3">
+      <form id="partnerForm" class="card" onsubmit="submitPartner(event)">
+        <h3>Partner Sign‑up</h3>
+        <label class="mt-2">Your Name
+          <input required name="name" class="field" placeholder="e.g., Ayesha"/>
+        </label>
+        <label class="mt-2">Phone (WhatsApp)
+          <input required name="phone" class="field" placeholder="e.g., +94 76 123 4567"/>
+        </label>
+        <label class="mt-2">City / Area
+          <input required name="area" class="field" placeholder="e.g., Batticaloa"/>
+        </label>
+        <label class="mt-2">What do you make?
+          <textarea required name="items" class="field" placeholder="e.g., cakes, brownies, short eats; capacity per day"></textarea>
+        </label>
+        <button class="btn mt-2" type="submit">Apply via WhatsApp</button>
+        <button class="btn alt mt-2" type="button" onclick="sendEmail('partnerForm')">Apply via Email</button>
+      </form>
+      <div class="card">
+        <h3>Partner Benefits</h3>
+        <ul>
+          <li>No listing fee (intro period)</li>
+          <li>Payouts weekly via bank transfer</li>
+          <li>We help with packaging standards</li>
+          <li>Marketing via our social channels</li>
+        </ul>
+        <h4 class="mt-2">Quality & Safety</h4>
+        <p>Kitchen hygiene, clean water, fresh ingredients, and safe handling are essential. We may request photos or a quick video call walkthrough.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq container">
+    <h2 class="center">FAQ</h2>
+    <details class="mt-2"><summary>Do you have a shop?</summary><p>We’re an intermediary platform. Items are made by home partners and delivered to you.</p></details>
+    <details><summary>Can I customize cakes?</summary><p>Yes! Share reference photos on WhatsApp. Theme cakes typically need 2–3 days notice.</p></details>
+    <details><summary>What about refunds?</summary><p>We’ll work with you and the maker if something goes wrong. For bulk orders, a deposit may apply.</p></details>
+  </section>
+
+  <section id="contact" class="container">
+    <h2 class="center">Contact</h2>
+    <div class="cards">
+      <div class="card">
+        <h3>WhatsApp</h3>
+        <p>Chat with us for quick queries.</p>
+        <a id="waLink" class="btn" href="#">Open WhatsApp</a>
+      </div>
+      <div class="card">
+        <h3>Email</h3>
+        <p>Prefer email? We reply within 24h.</p>
+        <a class="btn alt" id="emailLink" href="#">Email Us</a>
+      </div>
+      <div class="card">
+        <h3>Social</h3>
+        <p>Follow for offers & photos.</p>
+        <div style="display:flex;gap:.6rem;flex-wrap:wrap" class="mt-1">
+          <a class="btn" href="#" onclick="alert('Add your Instagram link in JS constants!')">Instagram</a>
+          <a class="btn alt" href="#" onclick="alert('Add your Facebook link in JS constants!')">Facebook</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footgrid">
+      <div>
+        <strong>HappyBites</strong> – Homemade Treats Delivered
+        <p class="mt-1">© <span id="year"></span> HappyBites. All rights reserved.</p>
+      </div>
+      <div>
+        <strong>Company</strong>
+        <ul style="list-style:none;padding:0;margin:.4rem 0 0 0;line-height:1.9">
+          <li><a href="#how">How it works</a></li>
+          <li><a href="#partners">Partner with us</a></li>
+          <li><a href="#bulk">Bulk orders</a></li>
+        </ul>
+      </div>
+      <div>
+        <strong>Policy</strong>
+        <ul style="list-style:none;padding:0;margin:.4rem 0 0 0;line-height:1.9">
+          <li><a href="#" onclick="alert('Add your privacy text in JS constants!');return false;">Privacy</a></li>
+          <li><a href="#" onclick="alert('Add your terms text in JS constants!');return false;">Terms</a></li>
+        </ul>
+      </div>
+    </div>
+  </footer>
+
+  <style>
+    /* Form inputs (kept near bottom for specificity) */
+    .field{display:block;width:100%;margin-top:.35rem;border:1px solid #e2e8f0;border-radius:10px;padding:.75rem;background:#fff;outline:none}
+    .field:focus{border-color:#fecaca;box-shadow:0 0 0 4px rgba(254,202,202,.35)}
+  </style>
+
+  <script>
+    // === CONFIG: set these to your real contacts ===
+    const BUSINESS = {
+      whatsappNumber: '94770000000', // e.g., '94771234567' (no +)
+      email: 'hello@happybites.lk',
+      instagram: 'https://instagram.com/yourhandle',
+      facebook: 'https://facebook.com/yourpage',
+      privacyText: 'We only use your data to process orders and communicate with you. No selling of data.',
+      termsText: 'Orders are subject to maker availability. Prices may vary by area/date. Deposits required for large orders.'
+    };
+
+    // Init footer year and quick links
+    document.getElementById('year').textContent = new Date().getFullYear();
+    document.getElementById('waLink').href = `https://wa.me/${BUSINESS.whatsappNumber}`;
+    document.getElementById('emailLink').href = `mailto:${BUSINESS.email}`;
+
+    function toggleMobile(){
+      const m = document.getElementById('mobileMenu');
+      m.style.display = (m.style.display==='block') ? 'none' : 'block';
+    }
+
+    // Build WhatsApp message from any form
+    function formToWhatsApp(form){
+      const data = new FormData(form);
+      let lines = [`Hello HappyBites,`];
+      for (const [k,v] of data.entries()){
+        lines.push(`${k.toUpperCase()}: ${v}`);
+      }
+      const msg = encodeURIComponent(lines.join('\n'));
+      return `https://wa.me/${BUSINESS.whatsappNumber}?text=${msg}`;
+    }
+
+    function sendEmail(formId){
+      const form = document.getElementById(formId);
+      const data = new FormData(form);
+      const subject = encodeURIComponent('HappyBites Inquiry');
+      let body = '';
+      for (const [k,v] of data.entries()){
+        body += `${k}: ${v}%0D%0A`;
+      }
+      window.location.href = `mailto:${BUSINESS.email}?subject=${subject}&body=${body}`;
+    }
+
+    function submitOrder(e){
+      e.preventDefault();
+      window.open(formToWhatsApp(e.target),'_blank');
+    }
+    function submitBulk(e){e.preventDefault();window.open(formToWhatsApp(e.target),'_blank');}
+    function submitPartner(e){e.preventDefault();window.open(formToWhatsApp(e.target),'_blank');}
+
+    function calcFee(){
+      const km = parseFloat(document.getElementById('km').value || '0');
+      const base = parseFloat(document.getElementById('base').value || '0');
+      const pkm = parseFloat(document.getElementById('pkm').value || '0');
+      const total = Math.max(0, base + (km*pkm));
+      document.getElementById('feeOut').textContent = `Estimated delivery fee: LKR ${total.toFixed(0)}`;
+    }
+
+    // Quick add from menu
+    function quickAdd(item){
+      const txt = document.querySelector('#orderForm [name="items"]');
+      txt.value = (txt.value ? (txt.value + '\n') : '') + `${item} × 1`;
+      txt.scrollIntoView({behavior:'smooth',block:'center'});
+      txt.focus();
+    }
+
+    // Replace alert placeholders with actual text
+    document.querySelectorAll('a[href="#"]').forEach(a=>{
+      a.addEventListener('click', (ev)=>{
+        const label = a.textContent.trim().toLowerCase();
+        if(label.includes('instagram')) window.location.href = BUSINESS.instagram;
+        if(label.includes('facebook')) window.location.href = BUSINESS.facebook;
+      })
+    });
+
+    // Inject policy text into alerts
+    const policyLinks = Array.from(document.querySelectorAll('footer a')).filter(a=>/Privacy|Terms/.test(a.textContent));
+    policyLinks.forEach(a=>{
+      a.addEventListener('click',()=>{
+        if(/Privacy/.test(a.textContent)) alert(BUSINESS.privacyText);
+        if(/Terms/.test(a.textContent)) alert(BUSINESS.termsText);
+      });
+    });
+  </script>
+
+  <!-- LocalBusiness JSON-LD for SEO -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "LocalBusiness",
+    "name": "HappyBites",
+    "description": "Homemade treats delivered: donuts, boondhi laddu, short eats, brownies, cakes. Bulk orders for events.",
+    "telephone": "+94 77 000 0000",
+    "areaServed": ["Colombo","Kandy","Batticaloa","Galle","Jaffna"],
+    "url": "https://happybites.lk",
+    "sameAs": [
+      "https://instagram.com/yourhandle",
+      "https://facebook.com/yourpage"
+    ]
+  }
+  </script>
+</body>
+</html>
